@@ -23,7 +23,7 @@ export default function CoordinatorChangePasswordPage() {
     if (newPassword !== confirmPassword) return setError("Passwords do not match.");
     setLoading(true);
     try {
-      await api.post("/auth/change-password", { newPassword });
+      await api.put("/auth/change-password", { newPassword });
       navigate("/coordinator/dashboard", { replace: true });
     } catch (err) {
       setError(err.message || "Failed to set password.");
