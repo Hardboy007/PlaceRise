@@ -76,6 +76,7 @@ const coordinators = [
     school: "SoL",
   },
   { name: "Suruchi Negi", email: "soad.suruchi@dbuu.ac.in", school: "SoADP" },
+  { name: "Test Admin", email: "hardik77.aman@gmail.com", school: "SoEC", subRole: "crc_head" },
 ];
 
 const seed = async () => {
@@ -110,7 +111,7 @@ const seed = async () => {
       name: coord.name,
       email: coord.email.toLowerCase(),
       school: coord.school,
-      subRole: "placement_coordinator",
+      subRole: coord.subRole || "placement_coordinator",
       role: "coordinator",
       createdAt: new Date(),
     });
